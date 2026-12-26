@@ -1,0 +1,64 @@
+# Rime schema
+# encoding: utf-8
+# IDS schema. The menu and the commit are the letters themselves, plus the
+# real radical character when x selects a family. No ideographic description
+# characters. Replaces the old "web" schema. No middle-dot (·) delimiters.
+
+schema:
+  schema_id: jcz_johab_ids
+  name: 粵切字 (IDS 互通版)
+  version: "5"
+
+engine:
+  processors:
+    - ascii_composer
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - lua_segmentor@jcz_favourite_span
+    - abc_segmentor
+    - punct_segmentor
+  translators:
+    - punct_translator
+    - lua_translator@jcz_favourites
+    - lua_translator@jcz_spell
+    - script_translator
+  filters:
+    - lua_filter@jcz_wrap_filter
+    - lua_filter@jcz_repeat
+
+translator:
+  dictionary: jcz_johab_ids
+  spelling_hints: 8
+  enable_completion: false
+
+punctuator:
+  import_preset: default
+  half_shape: &symtable
+    "Q" : ¯
+    "W" : ´
+    "E" : "`"
+    "A" : ⁼
+    "S" : ˝
+    "D" : ﾞ
+    "R" : 々
+  full_shape: *symtable
+
+speller:
+  alphabet: zyxwvutsrqponmlkjihgfedcbaR
+  delimiter: " '"
+  algebra:
+    # Strip dictionary tone digits so plain maa still finds honzi maa1–maa6.
+    - derive/([12345678])//
+    - derive/wl/r/
+    - derive/^jy?([aeiou])/y$1/
+    - derive/^jyu/ju/
+    - derive/yu/y/
+    - derive/eoi$/oey/
+    - derive/eoi$/eoy/
+    - derive/eo/oe/
+    - derive/oe(ng|k)$/eo$1/
